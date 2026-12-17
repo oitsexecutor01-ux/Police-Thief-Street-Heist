@@ -122,6 +122,7 @@ const registerGameLocationHandlers = (io, socket, sendAck) => {
         roomCode,
         hostUserId: socket.user._id,
         mapCenterInput: payload.mapCenter,
+        captureRadiusInput: payload.captureRadiusMeters,
       });
 
       const timerSync = buildTimerSyncPayload(roomCode, game);

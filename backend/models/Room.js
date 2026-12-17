@@ -108,9 +108,9 @@ const roomSchema = new mongoose.Schema(
     },
     captureRadiusMeters: {
       type: Number,
-      min: [10, 'Capture radius must be at least 10 meters'],
+      min: [1, 'Capture radius must be at least 1 meter'],
       max: [200, 'Capture radius cannot exceed 200 meters'],
-      default: 100,
+      default: 5,
     },
     visibility: {
       type: String,

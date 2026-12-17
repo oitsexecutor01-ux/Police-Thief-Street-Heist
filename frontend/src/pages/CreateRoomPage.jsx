@@ -27,7 +27,7 @@ const CreateRoomPage = () => {
   const [thiefMaxSize, setThiefMaxSize] = useState(5);
   const [gameDuration, setGameDuration] = useState(20);
   const [mapRadius, setMapRadius] = useState(5);
-  const [captureRadiusMeters, setCaptureRadiusMeters] = useState(100);
+  const [captureRadiusMeters, setCaptureRadiusMeters] = useState(5);
   const [visibility, setVisibility] = useState('public');
   const [allowTeamSwitch, setAllowTeamSwitch] = useState(true);
   const [error, setError] = useState('');
@@ -178,9 +178,9 @@ const CreateRoomPage = () => {
               id="captureRadiusMeters"
               name="captureRadiusMeters"
               type="number"
-              label="Catch Radius (m)"
+              label="Elimination / Catch Radius (m)"
               icon={Shield}
-              min={10}
+              min={1}
               max={200}
               value={captureRadiusMeters}
               onChange={(e) => setCaptureRadiusMeters(Number(e.target.value))}

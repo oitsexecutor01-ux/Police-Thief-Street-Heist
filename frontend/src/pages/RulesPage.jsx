@@ -19,7 +19,7 @@ const CONTENT = {
     badge: 'Field Manual',
     title: 'Game Rules & How to Play',
     subtitle:
-      'Complete tactical guide for Thief vs Police — match phases, 10m elimination, Bank Heist, Radar Boost, and map location abilities.',
+      'Complete tactical guide for Thief vs Police — match phases, configurable elimination distance (1m/5m/10m/Custom), Bank Heist, Radar Boost, and map location abilities.',
     backBtn: 'Back to Home',
     sections: [
       {
@@ -36,9 +36,10 @@ const CONTENT = {
       {
         icon: Skull,
         color: 'text-red-400',
-        title: '2. 10m Auto-Elimination & Team Alerts',
+        title: '2. Auto-Elimination & Team Alerts (1m / 5m / 10m / Custom)',
         items: [
-          'If any active Police player comes within 10 meters of an active Thief, that Thief is automatically eliminated (CAUGHT).',
+          'Before starting the match, the Host chooses the elimination distance: 1m, 5m (default), 10m, or a custom value (1–200m).',
+          'If any active Police player comes within that chosen distance of an active Thief, that Thief is automatically eliminated (CAUGHT).',
           'All remaining Thieves immediately receive an alert showing who was eliminated and how many Thieves are left.',
           'If the Thief Leader is eliminated, leadership automatically transfers to another active Thief.',
         ],
@@ -92,7 +93,7 @@ const CONTENT = {
     badge: 'விளையாட்டு கையேடு',
     title: 'கேம் விதிமுறைகள் & விளையாடும் முறை',
     subtitle:
-      'Thief vs Police விளையாட்டின் முழு விவரங்கள் — மேட்ச் கட்டங்கள், 10 மீட்டர் எலிமினேஷன், Bank Heist, Radar Boost மற்றும் மேப் இடங்களின் சிறப்புத் திறன்கள்.',
+      'Thief vs Police விளையாட்டின் முழு விவரங்கள் — மேட்ச் கட்டங்கள், தேர்வு செய்யக்கூடிய எலிமினேஷன் தூரம் (1m/5m/10m/Custom), Bank Heist, Radar Boost மற்றும் மேப் இடங்களின் சிறப்புத் திறன்கள்.',
     backBtn: 'முகப்புக்குச் செல்ல',
     sections: [
       {
@@ -109,9 +110,10 @@ const CONTENT = {
       {
         icon: Skull,
         color: 'text-red-400',
-        title: '2. 10 மீட்டர் தானியங்கி எலிமினேஷன் & அலர்ட்',
+        title: '2. தானியங்கி எலிமினேஷன் & அலர்ட் (1m / 5m / 10m / Custom)',
         items: [
-          'எந்த ஒரு போலீஸும் ஆக்டிவ் தீஃபிற்கு 10 மீட்டருக்குள் வந்தால், அந்த தீஃப் தானாகவே எலிமினேட் (CAUGHT) ஆகிவிடுவார்.',
+          'மேட்ச் தொடங்கும் முன் Host எலிமினேஷன் தூரத்தைத் தேர்வு செய்யலாம்: 1 மீட்டர், 5 மீட்டர் (இயல்பு), 10 மீட்டர், அல்லது Custom (1–200m).',
+          'எந்த ஒரு போலீஸும் அந்தத் தூரத்திற்குள் ஆக்டிவ் தீஃப் பக்கத்தில் வந்தால், அந்த தீஃப் தானாகவே எலிமினேட் (CAUGHT) ஆகிவிடுவார்.',
           'யார் எலிமினேட் ஆனார்கள், எத்தனை திருடர்கள் மீதமுள்ளார்கள் என்ற தகவல் மற்ற திருடர்களுக்கு உடனே செல்லும்.',
           'Thief Leader எலிமினேட் ஆனால், மீதமுள்ள ஆக்டிவ் திருடர்களில் ஒருவருக்குத் தானாகவே Leader பொறுப்பு மாறும்.',
         ],

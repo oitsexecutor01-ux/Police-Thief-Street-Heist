@@ -7,7 +7,7 @@ const { reassignLeaderIfNeeded } = require('./LeaderAssignmentService');
 
 const MAX_GPS_AGE_MS = 60 * 1000;
 const MAX_GPS_ACCURACY_METERS = 50;
-const AUTO_ELIMINATE_RADIUS_METERS = 10;
+const AUTO_ELIMINATE_RADIUS_METERS = 5;
 const ACTIVE_STATES = ['ESCAPE', 'HUNTING', 'ACTIVE'];
 
 const pendingCaptures = new Set();
@@ -207,6 +207,10 @@ const evaluateAutoElimination = async (io, room, game) => {
 
   const locMap = new Map(locs.map((l) => [l.userId.toString(), l]));
   const nowMs = Date.now();
+  const effectiveEliminateRadius =
+    Number(game.captureRadiusMeters) > 0
+      ? Number(game.captureRadiusMeters)
+      : AUTO_ELIMINATE_RADIUS_METERS;
   const eliminations = [];
 
   for (const thief of activeThieves) {
@@ -231,7 +235,7 @@ const evaluateAutoElimination = async (io, room, game) => {
           thiefLoc.longitude
         ) * 1000;
 
-      if (distMeters <= AUTO_ELIMINATE_RADIUS_METERS && distMeters < closestDist) {
+      if (distMeters <= effectiveEliminateRadius && distMeters < closestDist) {
         closestDist = distMeters;
         closestPolice = police;
       }

@@ -26,6 +26,7 @@ const startGameSession = async (req, res, next) => {
       roomCode,
       hostUserId: req.user._id,
       mapCenterInput: req.body?.mapCenter,
+      captureRadiusInput: req.body?.captureRadiusMeters,
     });
 
     const timerSync = buildTimerSyncPayload(room.roomCode, game);

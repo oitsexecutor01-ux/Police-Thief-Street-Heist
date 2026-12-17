@@ -239,9 +239,9 @@ const gameSchema = new mongoose.Schema(
     captureRadiusMeters: {
       type: Number,
       required: true,
-      min: 10,
+      min: 1,
       max: 200,
-      default: 100,
+      default: 5,
     },
     thiefLeaderId: {
       type: mongoose.Schema.Types.ObjectId,

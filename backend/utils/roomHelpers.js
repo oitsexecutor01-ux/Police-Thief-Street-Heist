@@ -69,13 +69,13 @@ const normalizeRoomSettings = (input, currentPlayerCount = 1) => {
     throw createHttpError('Map radius must be between 1 and 25 KM');
   }
 
-  const captureRadiusMeters = Number(input.captureRadiusMeters ?? 100);
+  const captureRadiusMeters = Number(input.captureRadiusMeters ?? 5);
   if (
     Number.isNaN(captureRadiusMeters) ||
-    captureRadiusMeters < 10 ||
+    captureRadiusMeters < 1 ||
     captureRadiusMeters > 200
   ) {
-    throw createHttpError('Capture radius must be between 10 and 200 meters');
+    throw createHttpError('Capture radius must be between 1 and 200 meters');
   }
 
   const visibility = input.visibility === 'private' ? 'private' : 'public';

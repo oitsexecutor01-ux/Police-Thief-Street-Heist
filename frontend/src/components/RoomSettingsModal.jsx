@@ -136,9 +136,9 @@ const RoomSettingsModal = ({ room, onClose, onSave }) => {
             <FormInput
               id="editCaptureRadius"
               type="number"
-              label="Catch Radius (m)"
+              label="Elimination / Catch Radius (m)"
               icon={Shield}
-              min={10}
+              min={1}
               max={200}
               value={captureRadiusMeters}
               onChange={(e) => setCaptureRadiusMeters(e.target.value)}

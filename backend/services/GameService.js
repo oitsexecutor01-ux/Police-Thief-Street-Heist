@@ -40,7 +40,7 @@ const isGameCompleted = (game) =>
 /**
  * Starts a new Game session in ESCAPE state, preventing duplicate starts.
  */
-const startGame = async ({ roomCode, hostUserId, mapCenterInput }) => {
+const startGame = async ({ roomCode, hostUserId, mapCenterInput, captureRadiusInput }) => {
   const room = await Room.findOne({ roomCode: roomCode.trim().toUpperCase() });
   if (!room) {
     throw createHttpError(`Room "${roomCode}" not found`, 404);
@@ -84,6 +84,13 @@ const startGame = async ({ roomCode, hostUserId, mapCenterInput }) => {
   }));
 
   const mapRadius = room.mapRadius || 5;
+  const parsedCaptureRadius = Number(captureRadiusInput);
+  const captureRadiusMeters =
+    Number.isFinite(parsedCaptureRadius) &&
+    parsedCaptureRadius >= 1 &&
+    parsedCaptureRadius <= 200
+      ? parsedCaptureRadius
+      : room.captureRadiusMeters || 5;
   const mapPois = await generateMapPois(mapCenter, mapRadius);
 
   const game = await Game.create({
@@ -97,11 +104,13 @@ const startGame = async ({ roomCode, hostUserId, mapCenterInput }) => {
     mapCenter,
     mapRadius,
     mapPois,
-    captureRadiusMeters: room.captureRadiusMeters || 100,
+    captureRadiusMeters,
     thiefLeaderId: firstThief.userId,
     playerStatuses,
     status: 'ESCAPE',
   });
+
+  room.captureRadiusMeters = captureRadiusMeters;
 
   room.status = 'active';
   await room.save();

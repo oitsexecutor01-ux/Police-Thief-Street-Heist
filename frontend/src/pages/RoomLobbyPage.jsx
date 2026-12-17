@@ -45,6 +45,8 @@ const RoomLobbyPage = () => {
   const [busy, setBusy] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [socketConnected, setSocketConnected] = useState(false);
+  const [selectedRadius, setSelectedRadius] = useState(5);
+  const [customRadiusMode, setCustomRadiusMode] = useState(false);
 
   const socketRef = useRef(null);
 
@@ -56,6 +58,11 @@ const RoomLobbyPage = () => {
         const data = await getRoomByCodeRequest(roomCode);
         if (!active) return;
         setRoom(data.room);
+        if (data.room?.captureRadiusMeters) {
+          const r = Number(data.room.captureRadiusMeters);
+          setSelectedRadius(r);
+          setCustomRadiusMode(![1, 5, 10].includes(r));
+        }
 
         const socket = getSocket();
         socketRef.current = socket;
@@ -238,10 +245,19 @@ const RoomLobbyPage = () => {
 
   const handleStartGame = async () => {
     setError('');
+    const radiusVal = Number(selectedRadius);
+    if (!Number.isFinite(radiusVal) || radiusVal < 1 || radiusVal > 200) {
+      setError('Elimination distance must be between 1 and 200 meters');
+      return;
+    }
     setBusy(true);
     try {
       const mapCenter = await getQuickPosition();
-      await emitWithAck('game:start', { roomCode, mapCenter });
+      await emitWithAck('game:start', {
+        roomCode,
+        mapCenter,
+        captureRadiusMeters: radiusVal,
+      });
       navigate(`/game/${roomCode}`);
     } catch (err) {
       setError(err.message);
@@ -470,15 +486,62 @@ const RoomLobbyPage = () => {
           </Link>
         ) : (
           isHost && (
-            <TacticalButton
-              size="lg"
-              disabled={busy}
-              onClick={handleStartGame}
-              className="w-full sm:w-auto"
-            >
-              <Play className="h-4 w-4 fill-current" />
-              Start Game
-            </TacticalButton>
+            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
+              <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-700 bg-[#0b0f17] px-2.5 py-1.5">
+                <span className="mr-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  Out Dist:
+                </span>
+                {[1, 5, 10].map((m) => (
+                  <button
+                    key={m}
+                    type="button"
+                    onClick={() => {
+                      setCustomRadiusMode(false);
+                      setSelectedRadius(m);
+                    }}
+                    className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer ${
+                      !customRadiusMode && Number(selectedRadius) === m
+                        ? 'bg-emerald-500 text-slate-950'
+                        : 'text-slate-300 hover:bg-slate-800'
+                    }`}
+                  >
+                    {m}m
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => setCustomRadiusMode(true)}
+                  className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer ${
+                    customRadiusMode
+                      ? 'bg-emerald-500 text-slate-950'
+                      : 'text-slate-300 hover:bg-slate-800'
+                  }`}
+                >
+                  Custom
+                </button>
+                {customRadiusMode && (
+                  <input
+                    type="number"
+                    min={1}
+                    max={200}
+                    value={selectedRadius}
+                    onChange={(e) => setSelectedRadius(e.target.value)}
+                    className="ml-1 w-16 rounded-lg border border-slate-600 bg-[#07090d] px-2 py-1 text-xs font-bold text-white focus:border-emerald-500 focus:outline-none"
+                    placeholder="m"
+                  />
+                )}
+              </div>
+
+              <TacticalButton
+                size="lg"
+                disabled={busy}
+                onClick={handleStartGame}
+                className="w-full sm:w-auto"
+              >
+                <Play className="h-4 w-4 fill-current" />
+                Start Game
+              </TacticalButton>
+            </div>
           )
         )}
       </TacticalCard>
