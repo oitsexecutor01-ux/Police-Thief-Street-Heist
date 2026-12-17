@@ -5,15 +5,18 @@ import {
   removeStoredUser,
 } from '../utils/storage';
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_URL || 'http://localhost:5500/api';
+const DEFAULT_API_URL = import.meta.env.PROD
+  ? 'https://police-thief-street-heist.onrender.com/api'
+  : 'http://localhost:5500/api';
+
+const API_BASE_URL = import.meta.env.VITE_API_URL || DEFAULT_API_URL;
 
 const api = axios.create({
   baseURL: API_BASE_URL,
   headers: {
     'Content-Type': 'application/json',
   },
-  timeout: 10000,
+  timeout: 30000,
 });
 
 api.interceptors.request.use(

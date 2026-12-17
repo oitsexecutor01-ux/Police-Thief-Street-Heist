@@ -28,6 +28,7 @@ app.use((req, res, next) => {
 });
 
 const RENDER_URL = 'https://police-thief-street-heist.onrender.com';
+const VERCEL_URL = 'https://frontend-tkal.vercel.app';
 const allowedOrigins = Array.from(
   new Set([
     ...(process.env.CLIENT_URL || 'http://localhost:5173')
@@ -35,6 +36,7 @@ const allowedOrigins = Array.from(
       .map((o) => o.trim())
       .filter(Boolean),
     RENDER_URL,
+    VERCEL_URL,
   ])
 );
 

@@ -1,7 +1,11 @@
 import { io } from 'socket.io-client';
 import { getStoredToken } from '../utils/storage';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5500/api';
+const DEFAULT_API_URL = import.meta.env.PROD
+  ? 'https://police-thief-street-heist.onrender.com/api'
+  : 'http://localhost:5500/api';
+
+const API_URL = import.meta.env.VITE_API_URL || DEFAULT_API_URL;
 const SOCKET_URL =
   import.meta.env.VITE_SOCKET_URL || API_URL.replace(/\/api\/?$/, '');
 
