@@ -1,6 +1,8 @@
 # Police-Thief-Street-Heist
 # Thief vs Police — GPS Multiplayer Outdoor Game (Step 1: Foundation)
 
+Live URL: https://police-thief-street-heist.onrender.com
+
 A real-time GPS-based multiplayer outdoor game where players join a room and compete as two teams: **Police Team** and **Thief Team**.
 
 > **Current Scope (Step 8 – Complete):** Full MERN stack GPS multiplayer Thief vs Police game featuring JWT authentication, real-time Socket.IO lobby & team management, live OpenStreetMap GPS tracking, Option C visibility (5-min Escape + 30s Leader Tracking), 100m Police proximity detection, Thief-only WebRTC voice chat, server-authoritative 100m capture, `POLICE_WIN` / `THIEF_WIN` winning conditions, score calculation & MongoDB stats persistence, and tactical Game Result screen.

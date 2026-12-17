@@ -27,10 +27,16 @@ app.use((req, res, next) => {
   next();
 });
 
-const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
-  .split(',')
-  .map((o) => o.trim())
-  .filter(Boolean);
+const RENDER_URL = 'https://police-thief-street-heist.onrender.com';
+const allowedOrigins = Array.from(
+  new Set([
+    ...(process.env.CLIENT_URL || 'http://localhost:5173')
+      .split(',')
+      .map((o) => o.trim())
+      .filter(Boolean),
+    RENDER_URL,
+  ])
+);
 
 app.use(
   cors({
