@@ -1,0 +1,17 @@
+{
+  "name": "Thief vs Police — GPS Tactical Multiplayer",
+  "short_name": "Thief vs Police",
+  "description": "Real-time GPS-based multiplayer outdoor Police vs Thief game.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07090d",
+  "theme_color": "#07090d",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
